@@ -26,7 +26,7 @@ from toga_iOS.libs import (
     UITableViewController,
     UITableViewScrollPositionNone,
 )
-from toga_iOS.widgets.base import Widget
+from toga_iOS.widgets.base import ControllerWidget
 
 
 class TogaTableViewController(UITableViewController):
@@ -126,7 +126,7 @@ class TogaTableViewController(UITableViewController):
         self.interface.on_refresh()
 
 
-class DetailedList(Widget):
+class DetailedList(ControllerWidget):
     DESTRUCTIVE_NAMES: ClassVar[set[str]] = {"Delete", "Remove"}
 
     def create(self):
