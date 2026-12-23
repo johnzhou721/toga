@@ -27,6 +27,13 @@ class DetailedListProbe(SimpleProbe):
         self.native_controller = widget._impl.native_controller
         assert isinstance(self.native_controller, UITableViewController)
 
+    def assert_container(self, container):
+        super().assert_container(container)
+        assert (
+            self.native_controller.parentViewController.view
+            == self.impl.container.native
+        )
+
     @property
     def row_count(self):
         # Need to use the long form of this method because the first argument when used

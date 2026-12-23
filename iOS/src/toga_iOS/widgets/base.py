@@ -128,6 +128,33 @@ class Widget:
     def rehint(self): ...
 
 
+class ControllerWidget(Widget):
+    """A widget whose native view belongs to a child UIViewController."""
+
+    @Widget.container.setter
+    def container(self, container):
+        controller = self.native_controller
+        if container is None:
+            # UIKit requires notice before removing the view and its constraints.
+            attached = controller.parentViewController is not None
+            if attached:
+                controller.willMoveToParentViewController(None)
+            Widget.container.fset(self, None)
+            if attached:
+                controller.removeFromParentViewController()
+        else:
+            # A navigation container's content controller owns the view, not
+            # the navigation controller. Plain documents may have no controller.
+            parent = getattr(container, "content_controller", None)
+            if parent is None:
+                parent = getattr(container, "controller", None)
+            if parent is not None:
+                parent.addChildViewController(controller)
+            Widget.container.fset(self, container)
+            if parent is not None:
+                controller.didMoveToParentViewController(parent)
+
+
 class TogaDismissRecognizer(UITapGestureRecognizer):
     responder = objc_property(object, weak=True)
 
