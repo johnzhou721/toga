@@ -25,6 +25,8 @@ from toga.images import Image as Image
 from toga.keys import Key as Key
 from toga.platform import backend as backend
 from toga.platform import register_impl as register_impl
+from toga.scaffolds.base import BaseScaffold as BaseScaffold
+from toga.scaffolds.base import Scaffold as Scaffold
 from toga.statusicons import MenuStatusIcon as MenuStatusIcon
 from toga.statusicons import SimpleStatusIcon as SimpleStatusIcon
 from toga.types import GeoPosition as GeoPosition
@@ -38,6 +40,7 @@ from toga.widgets.button import Button as Button
 from toga.widgets.canvas import Canvas as Canvas
 from toga.widgets.box import Column as Column
 from toga.widgets.dateinput import DateInput as DateInput
+from toga.widgets.detailcontainer import DetailContainer as DetailContainer
 from toga.widgets.detailedlist import DetailedList as DetailedList
 from toga.widgets.divider import Divider as Divider
 from toga.widgets.imageview import ImageView as ImageView

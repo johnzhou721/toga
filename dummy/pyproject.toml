@@ -81,6 +81,7 @@ Box = "toga_dummy.widgets.box:Box"
 Button = "toga_dummy.widgets.button:Button"
 Canvas = "toga_dummy.widgets.canvas:Canvas"
 DateInput = "toga_dummy.widgets.dateinput:DateInput"
+DetailContainer = "toga_dummy.widgets.detailcontainer:DetailContainer"
 DetailedList = "toga_dummy.widgets.detailedlist:DetailedList"
 Divider = "toga_dummy.widgets.divider:Divider"
 ImageView = "toga_dummy.widgets.imageview:ImageView"
@@ -105,6 +106,9 @@ WebView = "toga_dummy.widgets.webview:WebView"
 # Windows
 MainWindow = "toga_dummy.window:MainWindow"
 Window = "toga_dummy.window:Window"
+
+# Scaffold
+Scaffold = "toga_dummy.scaffolds.base:Scaffold"
 
 # Widget is also required for testing purposes
 # Real backends shouldn't expose Widget.
