@@ -93,14 +93,14 @@ async def test_nested_controller(main_window, widget):
     box = toga.Box(children=[widget])
     document = toga.ScrollContainer(content=box)
     tabs = toga.OptionContainer(content=[("List", document)])
-    previous = main_window.content
+    previous = main_window.scaffold.content
     try:
-        main_window.content = tabs
+        main_window.scaffold.content = tabs
         probe = get_probe(widget)
         await probe.redraw("List inside a scroll document inside a tab")
         probe.assert_container(box)
     finally:
-        main_window.content = previous
+        main_window.scaffold.content = previous
 
 
 async def test_background_color(widget, probe):
