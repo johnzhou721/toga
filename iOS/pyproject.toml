@@ -77,12 +77,16 @@ MenuStatusIcon = "toga_iOS.statusicons:MenuStatusIcon"
 SimpleStatusIcon = "toga_iOS.statusicons:SimpleStatusIcon"
 StatusIconSet = "toga_iOS.statusicons:StatusIconSet"
 
+# Scaffold
+Scaffold = "toga_iOS.scaffolds.base:Scaffold"
+
 # Widgets
 ActivityIndicator = "toga_iOS.widgets.activityindicator:ActivityIndicator"
 Box = "toga_iOS.widgets.box:Box"
 Button = "toga_iOS.widgets.button:Button"
 Canvas = "toga_iOS.widgets.canvas:Canvas"
 DateInput = "toga_iOS.widgets.dateinput:DateInput"
+DetailContainer = "toga_iOS.widgets.detailcontainer:DetailContainer"
 DetailedList = "toga_iOS.widgets.detailedlist:DetailedList"
 Divider = "toga_iOS.widgets.divider:Divider"
 ImageView = "toga_iOS.widgets.imageview:ImageView"
