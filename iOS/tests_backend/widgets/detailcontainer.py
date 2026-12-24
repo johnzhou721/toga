@@ -52,6 +52,14 @@ class DetailContainerProbe(SimpleProbe):
         await self.redraw(message)
 
     def has_detail_indicator(self, context):
+        owner = self.impl.container.nearest_controlled_container
+        assert self.impl.context_container.nearest_controlled_container is owner
+        parent = context._impl.native_controller.parentViewController
+        if self.impl.context_container.content is context._impl:
+            assert parent == owner.controller
+        else:
+            assert parent is None
+
         # Need to use the long form of this method because the first argument when used
         # as a selector is ambiguous with a property of the same name on the object.
         cell = context._impl.native.delegate.tableView_cellForRowAtIndexPath_(
