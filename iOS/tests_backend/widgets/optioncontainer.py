@@ -15,6 +15,14 @@ class OptionContainerProbe(SimpleProbe):
     uses_more = platform.system() not in ["iPadOS"]
     more_option_is_stateful = True
 
+    def assert_container(self, container):
+        super().assert_container(container)
+        owner = self.impl.container.nearest_controlled_container
+        assert self.impl.native_controller.parentViewController.view == owner.native
+        for tab in self.impl.sub_containers:
+            assert tab.parent_controlled_container is owner
+            assert tab.nearest_controlled_container is tab
+
     @property
     def width(self):
         return self.native.bounds.size.width

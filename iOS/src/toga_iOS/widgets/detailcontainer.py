@@ -12,6 +12,7 @@ class DetailContainer(Widget):
             on_refresh=self.context_refreshed,
             on_native_layout=self.context_native_layout,
         )
+        self.sub_containers = (self.context_container,)
         self.native = self.context_container.native
         self.last_refreshed_size = (0, 0)
 
@@ -20,6 +21,13 @@ class DetailContainer(Widget):
 
         # Add the layout constraints
         self.add_constraints()
+
+    @Widget.container.setter
+    def container(self, container):
+        # Moving the context to another controller rebuilds its constraints
+        # even when the new page has the same size.
+        self.last_refreshed_size = None
+        Widget.container.fset(self, container)
 
     def context_refreshed(self, container):
         # The context fills the DetailContainer; there's no other layout to update.

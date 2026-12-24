@@ -56,6 +56,7 @@ class ScrollContainer(Widget):
             layout_native=self.native,
             on_refresh=self.content_refreshed,
         )
+        self.sub_containers = (self.document_container,)
         self.native.addSubview(self.document_container.native)
         self.add_constraints()
 

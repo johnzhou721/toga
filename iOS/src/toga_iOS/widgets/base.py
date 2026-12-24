@@ -9,6 +9,8 @@ from toga_iOS.libs import UITapGestureRecognizer
 
 
 class Widget:
+    sub_containers = ()
+
     def __init__(self, interface):
         super().__init__()
         self.interface = interface
@@ -44,6 +46,9 @@ class Widget:
         if self.container:
             assert container is None, f"{self} already has a container"
 
+            for sub_container in self.sub_containers:
+                sub_container.set_parent_container(None)
+
             # Existing container should be removed
             self.constraints.container = None
             self._container = None
@@ -53,6 +58,8 @@ class Widget:
             self._container = container
             self._container.native.addSubview(self.native)
             self.constraints.container = container
+            for sub_container in self.sub_containers:
+                sub_container.set_parent_container(container)
 
         for child in self.interface.children:
             child._impl.container = container
@@ -143,11 +150,13 @@ class ControllerWidget(Widget):
             if attached:
                 controller.removeFromParentViewController()
         else:
-            # A navigation container's content controller owns the view, not
-            # the navigation controller. Plain documents may have no controller.
-            parent = getattr(container, "content_controller", None)
-            if parent is None:
-                parent = getattr(container, "controller", None)
+            owner = container.nearest_controlled_container
+            # A navigation container's content controller owns the view.
+            parent = (
+                getattr(owner, "content_controller", owner.controller)
+                if owner is not None
+                else None
+            )
             if parent is not None:
                 parent.addChildViewController(controller)
             Widget.container.fset(self, container)

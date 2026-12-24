@@ -31,7 +31,7 @@ class DetailedListProbe(SimpleProbe):
         super().assert_container(container)
         assert (
             self.native_controller.parentViewController.view
-            == self.impl.container.native
+            == self.impl.container.nearest_controlled_container.native
         )
 
     @property
