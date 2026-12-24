@@ -130,3 +130,32 @@ async def test_detail_indicator(widget, probe, context):
     widget.context = None
     await probe.redraw("Context has been removed")
     assert not probe.has_detail_indicator(context)
+
+
+@pytest.mark.parametrize("nested", [False, True], ids=["direct", "nested"])
+async def test_horizontal_detail_insets(widget, probe, nested):
+    """A horizontal detail can reach both ends inside the iOS safe area."""
+    skip_on_platforms("android", reason="Checks UIKit safe area propagation")
+    strip = toga.ScrollContainer(
+        vertical=False,
+        content=toga.Box(width=3000),
+    )
+    if nested:
+        strip.style.height = 120
+        widget.detail = toga.ScrollContainer(
+            horizontal=False,
+            content=toga.Box(
+                direction="column", children=[strip, toga.Box(height=2000)]
+            ),
+        )
+    else:
+        widget.detail = strip
+
+    widget.show_detail("Horizontal strip")
+    try:
+        await probe.wait_for_navigation("Horizontal detail shown")
+        probe.assert_detail_shown(widget.detail)
+        await probe.check_horizontal_insets(strip)
+    finally:
+        probe.go_back()
+        await probe.wait_for_navigation("Returned from horizontal detail")
