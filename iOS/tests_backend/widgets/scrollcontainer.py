@@ -25,6 +25,13 @@ class ScrollContainerProbe(SimpleProbe):
             + self.native.adjustedContentInset.bottom
         )
 
+    def assert_container(self, container):
+        super().assert_container(container)
+        assert (
+            self.impl.document_container.nearest_controlled_container
+            is self.impl.container.nearest_controlled_container
+        )
+
     @property
     def has_content(self):
         return len(self.impl.document_container.native.subviews()) > 0

@@ -6,7 +6,7 @@ from travertino.size import at_least
 import toga
 from toga_iOS.container import ControlledContainer
 from toga_iOS.libs import UITabBarController, UITabBarItem
-from toga_iOS.widgets.base import Widget
+from toga_iOS.widgets.base import ControllerWidget
 
 
 class TogaTabBarController(UITabBarController):
@@ -50,7 +50,7 @@ class TogaTabBarController(UITabBarController):
                 container.content.interface.refresh()
 
 
-class OptionContainer(Widget):
+class OptionContainer(ControllerWidget):
     uses_icons = True
     uses_more = platform.system() not in ["iPadOS"]
 
@@ -89,6 +89,7 @@ class OptionContainer(Widget):
     def add_option(self, index, text, widget, icon=None):
         # Create the container for the widget
         sub_container = ControlledContainer(on_refresh=self.content_refreshed)
+        sub_container.set_parent_container(self.container)
         sub_container.content = widget
         sub_container.enabled = True
         self.sub_containers.insert(index, sub_container)
@@ -112,6 +113,7 @@ class OptionContainer(Widget):
     def remove_option(self, index):
         sub_container = self.sub_containers[index]
         sub_container.content = None
+        sub_container.set_parent_container(None)
         del self.sub_containers[index]
 
         self.refresh_tabs()
