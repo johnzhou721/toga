@@ -73,6 +73,8 @@ class BaseContainer:
 
 
 class Container(BaseContainer):
+    controller = None
+
     def __init__(
         self,
         content=None,
@@ -107,10 +109,35 @@ class Container(BaseContainer):
 
         self.layout_native = self.native if layout_native is None else layout_native
 
+        self.parent_controlled_container = None
+
         self.top_inset = 0
         self.left_inset = 0
         self.bottom_inset = 0
         self.right_inset = 0
+
+    @property
+    def nearest_controlled_container(self):
+        """The nearest container whose controller owns this layout, including self."""
+        if self.controller is not None:
+            return self
+        return self.parent_controlled_container
+
+    def set_parent_container(self, parent):
+        """Inherit the enclosing controller when a widget joins or leaves a page."""
+        owner = parent.nearest_controlled_container if parent is not None else None
+        if owner is self.parent_controlled_container:
+            return
+
+        # A tab owns its own controller, so its children stay attached to it.
+        # A plain document can already contain widgets before it has a parent.
+        # Rebind that content through the normal UIKit containment lifecycle.
+        rebind = self.controller is None and self.content is not None
+        if rebind:
+            self.content.container = None
+        self.parent_controlled_container = owner
+        if rebind:
+            self.content.container = self
 
     def __del__(self):
         # Mark the contained native object as explicitly None so that the
