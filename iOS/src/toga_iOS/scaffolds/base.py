@@ -128,6 +128,9 @@ class Scaffold:
             self.nav_controller.navigationBar.frame.origin.y
             + self.nav_controller.navigationBar.frame.size.height
         )
+        self.notify_pushed_resize(container)
+
+    def notify_pushed_resize(self, container):
         size = (container.width, container.height)
         if size != container.last_refreshed_size:
             container.last_refreshed_size = size
